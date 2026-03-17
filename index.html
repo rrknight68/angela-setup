@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Angela's Dev Setup Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0D2B4E;
+    --gold: #C89A3A;
+    --cream: #F9F7F3;
+    --slate: #6B7A8D;
+    --white: #FFFFFF;
+    --step-bg: #F4F1EC;
+    --border: #E2DDD6;
+    --code-bg: #1A2332;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Sora', sans-serif; background: var(--cream); color: var(--navy); }
+  .header { background: var(--navy); padding: 48px 24px 40px; text-align: center; }
+  .header-badge { display: inline-block; background: var(--gold); color: var(--navy); font-family: 'DM Mono', monospace; font-size: 11px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; padding: 6px 16px; border-radius: 20px; margin-bottom: 16px; }
+  .header h1 { color: white; font-size: clamp(24px,6vw,36px); font-weight: 700; margin-bottom: 12px; }
+  .header h1 span { color: var(--gold); }
+  .header p { color: rgba(255,255,255,0.65); font-size: 15px; max-width: 400px; margin: 0 auto; }
+  .main { max-width: 680px; margin: 0 auto; padding: 32px 16px 80px; }
+  .step-card { background: white; border: 1px solid var(--border); border-radius: 16px; margin-bottom: 24px; overflow: hidden; box-shadow: 0 2px 12px rgba(13,43,78,0.06); }
+  .step-header { display: flex; align-items: center; gap: 16px; padding: 20px 24px; border-bottom: 1px solid var(--border); background: var(--step-bg); }
+  .step-number { width: 36px; height: 36px; border-radius: 50%; background: var(--navy); color: var(--gold); font-family: 'DM Mono', monospace; font-size: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .step-title h2 { font-size: 16px; font-weight: 600; margin-bottom: 2px; }
+  .step-title p { font-size: 12px; color: var(--slate); }
+  .step-tag { font-family: 'DM Mono', monospace; font-size: 10px; padding: 4px 10px; border-radius: 20px; font-weight: 500; margin-left: auto; }
+  .tag-required { background: #FFF3CD; color: #856404; }
+  .tag-easy { background: #D4EDDA; color: #155724; }
+  .tag-terminal { background: #CCE5FF; color: #004085; }
+  .step-body { padding: 24px; }
+  .instruction { display: flex; gap: 14px; margin-bottom: 20px; }
+  .instruction:last-child { margin-bottom: 0; }
+  .instruction-num { width: 24px; height: 24px; border-radius: 50%; background: var(--navy); color: white; font-family: 'DM Mono', monospace; font-size: 11px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+  .instruction-content p { font-size: 14px; line-height: 1.6; margin-bottom: 8px; }
+  .instruction-content p strong { font-weight: 600; }
+  .screen-mockup { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; margin-top: 10px; }
+  .screen-titlebar { background: #E8E8E8; padding: 8px 12px; display: flex; align-items: center; gap: 6px; }
+  .screen-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .sd-red { background: #FF5F57; } .sd-yellow { background: #FEBC2E; } .sd-green { background: #28C840; }
+  .screen-url { flex: 1; background: white; border-radius: 4px; padding: 3px 10px; font-family: 'DM Mono', monospace; font-size: 11px; color: var(--slate); margin-left: 8px; }
+  .screen-content { background: white; padding: 20px; }
+  .mock-center { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .claude-logo { width: 40px; height: 40px; background: #CC785C; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 18px; }
+  .mock-btn { background: #CC785C; color: white; border: none; padding: 10px 32px; border-radius: 6px; font-size: 13px; font-weight: 500; width: 100%; max-width: 240px; }
+  .mock-btn-outline { background: transparent; color: #1a1a1a; border: 1px solid #ddd; padding: 10px 32px; border-radius: 6px; font-size: 13px; width: 100%; max-width: 240px; text-align: center; }
+  .callout { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
+  .callout-label { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--gold); font-weight: 500; }
+  .node-logo { width: 44px; height: 44px; background: #339933; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 12px; font-family: 'DM Mono', monospace; }
+  .dl-btn-lts { background: #339933; color: white; padding: 10px 20px; border-radius: 6px; font-size: 12px; font-weight: 600; position: relative; display: inline-block; }
+  .lts-badge { position: absolute; top: -10px; right: -10px; background: var(--gold); color: var(--navy); font-size: 9px; padding: 2px 6px; border-radius: 10px; font-weight: 700; white-space: nowrap; }
+  .dl-btn-current { background: #f0f0f0; color: #333; padding: 10px 20px; border-radius: 6px; font-size: 12px; font-weight: 600; display: inline-block; }
+  .dl-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .terminal-window { background: var(--code-bg); border-radius: 10px; overflow: hidden; margin-top: 10px; }
+  .terminal-titlebar { background: #2D3748; padding: 10px 14px; display: flex; align-items: center; gap: 6px; }
+  .terminal-titlebar span { font-family: 'DM Mono', monospace; font-size: 11px; color: rgba(255,255,255,0.5); margin-left: 8px; }
+  .terminal-body { padding: 16px 20px; font-family: 'DM Mono', monospace; font-size: 13px; line-height: 1.8; }
+  .t-line { display: block; margin-bottom: 2px; }
+  .t-prompt { color: var(--gold); }
+  .t-cmd { color: #90CDF4; }
+  .t-output { color: rgba(255,255,255,0.6); font-size: 12px; }
+  .t-success { color: #68D391; }
+  .t-version { color: #F6E05E; }
+  .t-comment { color: rgba(255,255,255,0.3); font-style: italic; }
+  .info-box { background: var(--step-bg); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; margin-top: 12px; display: flex; gap: 10px; }
+  .info-box p { font-size: 13px; line-height: 1.5; }
+  .success-box { background: #F0FFF4; border: 1px solid #9AE6B4; border-radius: 10px; padding: 14px 16px; margin-top: 12px; display: flex; gap: 10px; }
+  .success-box p { font-size: 13px; color: #276749; line-height: 1.5; }
+  .terminal-note { background: rgba(200,154,58,0.1); border-left: 3px solid var(--gold); padding: 10px 14px; border-radius: 0 6px 6px 0; margin-top: 10px; font-size: 12px; line-height: 1.5; }
+  .gh-form { width: 100%; max-width: 280px; display: flex; flex-direction: column; gap: 8px; }
+  .gh-input { border: 1px solid #ddd; border-radius: 6px; padding: 8px 12px; font-size: 12px; color: #666; background: #fafafa; }
+  .gh-btn { background: #2da44e; color: white; border: none; padding: 8px; border-radius: 6px; font-size: 12px; font-weight: 600; }
+  .final-card { background: var(--navy); border-radius: 16px; padding: 28px 24px; text-align: center; color: white; margin-top: 8px; }
+  .final-card h2 { font-size: 20px; font-weight: 700; margin-bottom: 8px; color: var(--gold); }
+  .final-card p { font-size: 14px; color: rgba(255,255,255,0.7); margin-bottom: 20px; line-height: 1.6; }
+  .workflow-steps { display: flex; justify-content: center; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+  .workflow-chip { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); padding: 8px 14px; border-radius: 20px; font-size: 12px; }
+  .workflow-arrow { color: var(--gold); }
+  .section-label { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--slate); text-align: center; margin: 32px 0 20px; }
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-badge">VPI Development Team</div>
+  <h1>Angela's <span>Dev Setup</span> Guide</h1>
+  <p>Get your development environment ready in 5 steps</p>
+</div>
+<div class="main">
+  <div class="section-label">— Setup Steps —</div>
+  <div class="step-card">
+    <div class="step-header">
+      <div class="step-number">01</div>
+      <div class="step-title"><h2>Create Your Claude Account</h2><p>Sign up at claude.ai and upgrade to Pro</p></div>
+      <span class="step-tag tag-required">Required</span>
+    </div>
+    <div class="step-body">
+      <div class="instruction">
+        <div class="instruction-num">1</div>
+        <div class="instruction-content">
+          <p>Open your browser and go to <strong>claude.ai</strong></p>
+          <div class="screen-mockup">
+            <div class="screen-titlebar"><div class="screen-dot sd-red"></div><div class="screen-dot sd-yellow"></div><div class="screen-dot sd-green"></div><div class="screen-url">claude.ai</div></div>
+            <div class="screen-content">
+              <div class="mock-center">
+                <div class="claude-logo">&#10022;</div>
+                <strong>Claude</strong>
+                <small style="color:#666">AI assistant by Anthropic</small>
+                <button class="mock-btn">Sign up</button>
+                <div class="mock-btn-outline">Log in</div>
+                <div class="callout"><span class="callout-label">&#x1F446; Click "Sign up"</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="instruction">
+        <div class="instruction-num">2</div>
+        <div class="instruction-content"><p>Create your account using your <strong>work email address</strong></p></div>
+      </div>
+      <div class="instruction">
+        <div class="instruction-num">3</div>
+        <div class="instruction-content">
+          <p>Once logged in, go to <strong>Settings &rarr; Plan</strong> and upgrade to <strong>Pro ($20/mo)</strong></p>
+          <div class="info-box"><span>&#x1F4A1;</span><p>The free plan hits limits quickly during coding work. Rob will reimburse this as a business expense.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-header">
+      <div class="step-number">02</div>
+      <div class="step-title"><h2>Install Node.js</h2><p>Required to run Claude Code on your computer</p></div>
+      <span class="step-tag tag-easy">Easy</span>
+    </div>
+    <div class="step-body">
+      <div class="instruction">
+        <div class="instruction-num">1</div>
+        <div class="instruction-content">
+          <p>Go to <strong>nodejs.org</strong> in your browser</p>
+          <div class="screen-mockup">
+            <div class="screen-titlebar"><div class="screen-dot sd-red"></div><div class="screen-dot sd-yellow"></div><div class="screen-dot sd-green"></div><div class="screen-url">nodejs.org/en/download</div></div>
+            <div class="screen-content">
+              <div class="mock-center">
+                <div style="display:flex;align-items:center;gap:10px"><div class="node-logo">node</div><strong style="font-size:20px">Node.js</strong></div>
+                <div class="dl-row">
+                  <div class="dl-btn-lts">22.x.x LTS<span class="lts-badge">&#x1F446; Download this</span></div>
+                  <div class="dl-btn-current">23.x.x Current</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="instruction">
+        <div class="instruction-num">2</div>
+        <div class="instruction-content"><p>Click the <strong>LTS version</strong> (green button on the left) and run the installer with all defaults</p></div>
+      </div>
+      <div class="instruction">
+        <div class="instruction-num">3</div>
+        <div class="instruction-content">
+          <p>Open Terminal and verify it worked:</p>
+          <div class="terminal-window">
+            <div class="terminal-titlebar"><div class="screen-dot sd-red"></div><div class="screen-dot sd-yellow"></div><div class="screen-dot sd-green"></div><span>Terminal</span></div>
+            <div class="terminal-body">
+              <span class="t-line"><span class="t-prompt">$ </span><span class="t-cmd">node --version</span></span>
+              <span class="t-line"><span class="t-version">v22.11.0</span> <span class="t-comment">&larr; you'll see something like this</span></span>
+            </div>
+          </div>
+          <div class="terminal-note">&#x1F4A1; <strong>How to open Terminal:</strong> Mac &mdash; press <strong>Command + Space</strong>, type "Terminal", hit Enter. Windows &mdash; press <strong>Windows key</strong>, type "cmd", hit Enter.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-header">
+      <div class="step-number">03</div>
+      <div class="step-title"><h2>Install Claude Code</h2><p>The AI coding tool you'll use to update the apps</p></div>
+      <span class="step-tag tag-terminal">Terminal</span>
+    </div>
+    <div class="step-body">
+      <div class="instruction">
+        <div class="instruction-num">1</div>
+        <div class="instruction-content">
+          <p>Open Terminal and paste this command exactly:</p>
+          <div class="terminal-window">
+            <div class="terminal-titlebar"><div class="screen-dot sd-red"></div><div class="screen-dot sd-yellow"></div><div class="screen-dot sd-green"></div><span>Terminal</span></div>
+            <div class="terminal-body">
+              <span class="t-line"><span class="t-prompt">$ </span><span class="t-cmd">npm install -g @anthropic-ai/claude-code</span></span>
+              <span class="t-line"><span class="t-output">added 47 packages in 8s</span></span>
+              <span class="t-line"><span class="t-success">&#x2713; Installation complete</span></span>
+            </div>
+          </div>
+          <div class="terminal-note">&#x23F1;&#xFE0F; This may take 30&ndash;60 seconds. Text scrolling is normal &mdash; wait until your cursor reappears.</div>
+        </div>
+      </div>
+      <div class="instruction">
+        <div class="instruction-num">2</div>
+        <div class="instruction-content">
+          <p>Launch Claude Code by typing:</p>
+          <div class="terminal-window">
+            <div class="terminal-titlebar"><div class="screen-dot sd-red"></div><div class="screen-dot sd-yellow"></div><div class="screen-dot sd-green"></div><span>Terminal</span></div>
+            <div class="terminal-body">
+              <span class="t-line"><span class="t-prompt">$ </span><span class="t-cmd">claude</span></span>
+              <span class="t-line"><span class="t-output">Welcome to Claude Code!</span></span>
+              <span class="t-line"><span class="t-output">Please log in to continue...</span></span>
+              <span class="t-line"><span class="t-comment"># Opens a browser &mdash; log in with your claude.ai credentials</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="instruction">
+        <div class="instruction-num">3</div>
+        <div class="instruction-content">
+          <p>Log in using the <strong>same email and password</strong> from Step 1</p>
+          <div class="success-box"><span>&#x2705;</span><p><strong>You're in!</strong> Claude Code is now ready to use inside any project folder.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-header">
+      <div class="step-number">04</div>
+      <div class="step-title"><h2>Create a GitHub Account</h2><p>Where all the code lives &mdash; Rob will invite you</p></div>
+      <span class="step-tag tag-easy">Easy</span>
+    </div>
+    <div class="step-body">
+      <div class="instruction">
+        <div class="instruction-num">1</div>
+        <div class="instruction-content">
+          <p>Go to <strong>github.com</strong> and click <strong>Sign up</strong></p>
+          <div class="screen-mockup">
+            <div class="screen-titlebar"><div class="screen-dot sd-red"></div><div class="screen-dot sd-yellow"></div><div class="screen-dot sd-green"></div><div class="screen-url">github.com</div></div>
+            <div class="screen-content">
+              <div class="mock-center">
+                <div style="display:flex;align-items:center;gap:10px"><span style="font-size:28px">&#x1F419;</span><strong style="font-size:18px">GitHub</strong></div>
+                <div class="gh-form">
+                  <div class="gh-input">Enter your email address</div>
+                  <button class="gh-btn">Sign up for GitHub</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="instruction">
+        <div class="instruction-num">2</div>
+        <div class="instruction-content"><p>Choose a simple username like <strong>angelavpi</strong> or your name</p></div>
+      </div>
+      <div class="instruction">
+        <div class="instruction-num">3</div>
+        <div class="instruction-content">
+          <p><strong>Send Rob your GitHub username</strong> &mdash; he'll invite you to the project repos</p>
+          <div class="info-box"><span>&#x1F4E7;</span><p>Once Rob invites you, check your email for a message from GitHub and click <strong>"Accept Invitation"</strong></p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-header">
+      <div class="step-number">05</div>
+      <div class="step-title"><h2>Install GitHub Desktop</h2><p>Manage code without typing Git commands</p></div>
+      <span class="step-tag tag-easy">Recommended</span>
+    </div>
+    <div class="step-body">
+      <div class="instruction">
+        <div class="instruction-num">1</div>
+        <div class="instruction-content"><p>Go to <strong>desktop.github.com</strong> and download GitHub Desktop</p></div>
+      </div>
+      <div class="instruction">
+        <div class="instruction-num">2</div>
+        <div class="instruction-content"><p>Install and sign in with your <strong>GitHub credentials</strong></p></div>
+      </div>
+      <div class="instruction">
+        <div class="instruction-num">3</div>
+        <div class="instruction-content">
+          <p>Go to <strong>File &rarr; Clone Repository</strong> to download the project code to your computer</p>
+          <div class="terminal-note">&#x1F4C1; Cloning downloads the project to a folder on your computer so you can open it and make changes with Claude Code.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="final-card">
+    <h2>&#x1F389; You're All Set!</h2>
+    <p>Your daily workflow will look like this:</p>
+    <div class="workflow-steps">
+      <div class="workflow-chip">Open project folder</div>
+      <span class="workflow-arrow">&rarr;</span>
+      <div class="workflow-chip">Run <code style="font-family:'DM Mono';font-size:11px">claude</code></div>
+      <span class="workflow-arrow">&rarr;</span>
+      <div class="workflow-chip">Make changes</div>
+      <span class="workflow-arrow">&rarr;</span>
+      <div class="workflow-chip">Push to GitHub</div>
+    </div>
+    <p style="font-size:12px;color:rgba(255,255,255,0.5)">Vercel auto-deploys within minutes. Questions? Text Rob.</p>
+  </div>
+</div>
+</body>
+</html>
